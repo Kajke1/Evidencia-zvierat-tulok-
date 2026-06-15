@@ -34,6 +34,7 @@ $router->post('/zviera/:id/adopcia',      'HomeController', 'adoptionSubmit');
 $router->get('/novinky',                  'HomeController', 'news');
 $router->get('/novinky/:slug',            'HomeController', 'newsDetail');
 $router->get('/kontakt',                  'HomeController', 'contact');
+$router->post('/kontakt',                 'HomeController', 'contactSubmit');
 
 $router->get('/admin/login',              'AdminController', 'loginForm');
 $router->post('/admin/login',             'AdminController', 'loginSubmit');

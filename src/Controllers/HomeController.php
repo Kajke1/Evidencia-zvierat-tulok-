@@ -137,4 +137,28 @@ class HomeController extends BaseController
     {
         $this->render('contact');
     }
+
+    public function contactSubmit(): void
+    {
+        $this->verifyCsrf();
+
+        $name    = trim($this->getPost('name'));
+        $email   = trim($this->getPost('email'));
+        $message = trim($this->getPost('message'));
+
+        $errors = [];
+        if (empty($name)) $errors[] = 'Zadajte meno.';
+        if (empty($email) || !\App\Helpers\Helper::isValidEmail($email)) $errors[] = 'Zadajte platný e-mail.';
+        if (empty($message)) $errors[] = 'Zadajte správu.';
+
+        if (!empty($errors)) {
+            $this->render('contact', [
+                'errors' => $errors,
+                'old'    => ['name' => $name, 'email' => $email, 'message' => $message],
+            ]);
+            return;
+        }
+
+        $this->render('contact', ['success' => true]);
+    }
 }

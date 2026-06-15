@@ -141,7 +141,8 @@ class AnimalModel extends BaseModel
                     photo          = :photo
                 WHERE id = :id";
 
-        $params       = $this->buildParams($data);
+        $params = $this->buildParams($data);
+        unset($params[':created_by']);
         $params[':id'] = $id;
 
         $stmt = $this->db->query($sql, $params);
